@@ -16,31 +16,13 @@ Answer in your own words. Where a question asks for output, paste it in a code b
 
 <!-- replace this line with your answer -->
 
-### Q2. The team changed how it works around day 45. Run your script on the first half and the second half of the data (see Part 4) and paste both. What improved, what did not, and what do you think they changed?
+### Q2. Which column of the board is the bottleneck? Show the numbers. Propose a WIP limit and explain what you expect it to do to cycle time (Little's Law).
 
 **Your answer:**
 
 <!-- replace this line with your answer -->
 
-### Q3. Which column of the board is the bottleneck? Show the numbers. Propose a WIP limit and explain what you expect it to do to cycle time (Little's Law).
-
-**Your answer:**
-
-<!-- replace this line with your answer -->
-
-### Q4. Why is "deployment frequency" without "change failure rate" a dangerous number to optimise? Give an example.
-
-**Your answer:**
-
-<!-- replace this line with your answer -->
-
-### Q5. Which metric would you improve first and what is your first concrete experiment?
-
-**Your answer:**
-
-<!-- replace this line with your answer -->
-
-### Q6. Paste the output of `python3 verify.py`. It must end with **ALL CHECKS PASSED**.
+### Q3. Paste the output of `python3 verify.py`. It must end with **ALL CHECKS PASSED**.
 
 **Your answer:**
 
