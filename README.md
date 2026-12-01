@@ -20,19 +20,17 @@
 
 <p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
 
+**In short:** three people make three claims about how well the team delivers software. You check them against 90 days of real data, using the four DORA metrics and a look at where tickets wait the longest.
+
+| You start with | You finish with |
+|----------------|-----------------|
+| three CSV files (deployments, incidents, tickets) and three opinions | a `dora.py` that computes the metrics, a verdict on each claim with numbers, one recommendation, and a green `verify.sh` |
+
 ## 🎬 The situation
 
 <p align="center"><img src="assets/gifs/situation.gif?v=2d61e3d5" width="300" alt="Delivery metrics plotted over ninety days"></p>
 
-```text
-QUARTERLY REVIEW - claims to check
-CTO          : "We ship fast."
-Head of QA   : "We break production every other release."
-Team lead    : "Review is the thing that slows us down."
-Evidence     : none yet. Everyone has an opinion.
-```
-
-You are the fact-checker. You have 90 days of delivery data: every deployment, every incident, every ticket's journey from "work started" to "in production". Replace opinions with measurements: the four **DORA metrics** and a **Kanban flow analysis**. For each claim, say true, false or not enough data, and tell the team where to look first.
+At the quarterly review, the CTO says "we ship fast", the head of QA says "we break production every other release", and the team lead says "review is what slows us down". Nobody has evidence. You are the fact-checker: for each claim, say true, false or not enough data.
 
 > [!IMPORTANT]
 > **Your mission**
@@ -75,7 +73,7 @@ All timestamps look like `2026-08-01 09:30`. The data starts on **2026-08-01 at 
 
 ## Part 2 - The four metrics
 
-Write `dora.py` (standard library only: `csv`, `datetime`, `statistics`). It must print **exactly these 13 lines** (name, space, value), in this order:
+Write `dora.py` with `nano dora.py` (`Ctrl+O`, `Enter` saves, `Ctrl+X` closes) (standard library only: `csv`, `datetime`, `statistics`). It must print **exactly these 13 lines** (name, space, value), in this order:
 
 ```text
 deployments_per_week 11.6
