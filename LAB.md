@@ -4,7 +4,7 @@
 
 | You start with | You finish with |
 |----------------|-----------------|
-| three CSV files (deployments, incidents, tickets) and three opinions | a `dora.py` that computes the metrics, a verdict on each claim with numbers, one recommendation, and a green `verify.sh` |
+| three CSV files (deployments, incidents, tickets) and three opinions | a completed `dora.py` that computes the metrics, a verdict on each claim with numbers, one recommendation, and a green `verify.sh` |
 
 ## The situation
 
@@ -47,7 +47,15 @@ All timestamps look like `2026-08-01 09:30`. The data starts on **2026-08-01 at 
 
 ## Part 2 - The four metrics
 
-Write `dora.py` with `nano dora.py` (`Ctrl+O`, `Enter` saves, `Ctrl+X` closes) (standard library only: `csv`, `datetime`, `statistics`). It must print **exactly these 13 lines** (name, space, value), in this order:
+`dora.py` is already in the repository. Open it with `nano dora.py` (`Ctrl+O`, `Enter` saves, `Ctrl+X` closes) and read it from top to bottom. Reading the CSV files, choosing the period, the `hours()` helper and printing the 13 lines are done for you. Three metrics are done as **examples**: the deployment frequency with its level, the lead time, and the `dev` stage time.
+
+**Your job is the four `TODO`s**: the change failure rate, the time to restore, the three other levels, and the two other stage times. Each one is a copy of an example with a small change, and the comment above it says which. Run it after each `TODO`:
+
+```bash
+python3 dora.py
+```
+
+Lines you have not done yet print `TODO`. When all four are done, the output for the whole period is **exactly these 13 lines**:
 
 ```text
 deployments_per_week 11.6
@@ -85,10 +93,10 @@ bottleneck review
 - **Overall level:** the **lowest** of the four. The chain is only as strong as its weakest link.
 - **Stage times** are medians over tickets deployed in the period: `dev` = `review_started - work_started`, `review` = `merged - review_started`, `deploy` = `deployed - merged`. The **bottleneck** is the stage with the largest median.
 
-**Arguments:** `python3 dora.py [DATA_DIR] [all|first|second]`. The default is `data` and `all`.
+**Arguments** (done for you): `python3 dora.py [DATA_DIR] [all|first|second]`. The default is `data` and `all`.
 
 - `first` = days 0-44 and `second` = days 45-89 counted from 2026-08-01. Filter deployments by `deploy_time` and tickets by `deployed`; each half is 45 days = 45/7 weeks.
-- A missing folder: print an error to stderr and exit with a non-zero code.
+- A missing folder: print an error to stderr and exit with a non-zero code (done for you).
 
 > **Checkpoint** Print the numbers for the whole period and compare with your Part 1 gut feeling. Which one surprised you?
 
