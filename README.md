@@ -43,6 +43,21 @@ At the quarterly review, the CTO says "we ship fast", the head of QA says "we br
 
 <p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
 
+## Words you will meet
+
+| Word | In plain words |
+|------|----------------|
+| **DORA** | a research programme that found four numbers that predict how well a software team delivers |
+| **deployment frequency** | how often the team puts a change in production |
+| **lead time** | how long a change takes from the commit to running in production |
+| **change failure rate** | the share of deployments that cause a problem for users |
+| **time to restore** | how long it takes to fix a problem once it has started |
+| **median** | the middle value of a sorted list: half the values are smaller, half larger. Unlike the average, one extreme value does not move it |
+| **bottleneck** | the stage where work waits the longest |
+| **WIP** (work in progress) | how many things are started but not finished |
+
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
+
 ## Part 0 - Set the scene
 
 Fork this repository and clone your fork. The data is in `data/`:
@@ -133,7 +148,30 @@ bottleneck review
 
 Look at the three stage medians. Little's Law says: **cycle time = work in progress / throughput**. If tickets wait 48 hours in review and the team finishes about one ticket per day, how many tickets sit in review at any moment?
 
-Count it from the data for one date: how many tickets are in `review` (between `review_started` and `merged`) on 2026-09-15 at noon? You can do it in a few lines of Python or a spreadsheet. If that number is big, a **WIP limit** on the review column would force the team to finish reviews before starting new work.
+Count it from the data for one date: how many tickets are in `review` (between `review_started` and `merged`) on 2026-09-15 at noon? You can do it in a few lines of Python or a spreadsheet.
+
+<details>
+<summary>Show a starting point in Python</summary>
+
+Save as `count_review.py` and run `python3 count_review.py`. A ticket is "in review" at moment `t` when `review_started <= t < merged`.
+
+```python
+import csv
+from datetime import datetime
+
+t = datetime(2026, 9, 15, 12, 0)          # the moment we look at
+f = "%Y-%m-%d %H:%M"                      # how the timestamps are written in the files
+n = 0
+for row in csv.DictReader(open("data/tickets.csv")):
+    start = datetime.strptime(row["review_started"], f)
+    end = datetime.strptime(row["merged"], f)
+    if start <= t < end:
+        n += 1
+print(n)
+```
+
+</details>
+ If that number is big, a **WIP limit** on the review column would force the team to finish reviews before starting new work.
 
 > [!NOTE]
 > **Think** Propose a WIP limit for review. What do you expect to happen to the review wait? What is the cost to developers who would otherwise start a new ticket?
