@@ -171,7 +171,8 @@ print(n)
 ```
 
 </details>
- If that number is big, a **WIP limit** on the review column would force the team to finish reviews before starting new work.
+
+If that number is big, a **WIP limit** on the review column would force the team to finish reviews before starting new work.
 
 > [!NOTE]
 > **Think** Propose a WIP limit for review. What do you expect to happen to the review wait? What is the cost to developers who would otherwise start a new ticket?
