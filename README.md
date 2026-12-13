@@ -6,6 +6,9 @@
 | **Cost** | free |
 | **You need** | Python 3 |
 
+> [!TIP]
+> **Read this the day before:** [`before.pdf`](before.pdf) is one page with the problem, the steps, the key ideas and the traps of this lab. It takes five minutes.
+
 ## How this lab works
 
 1. **Fork** this repository to your own GitHub account (button at the top right).
@@ -28,7 +31,7 @@
 
 ## 🎬 The situation
 
-<p align="center"><img src="assets/gifs/situation.gif?v=2d61e3d5" width="300" alt="Delivery metrics plotted over ninety days"></p>
+<p align="center"><img src="assets/gifs/situation.gif?v=06d0d650" width="300" alt="Delivery metrics plotted over ninety days"></p>
 
 At the quarterly review, the CTO says "we ship fast", the head of QA says "we break production every other release", and the team lead says "review is what slows us down". Nobody has evidence. You are the fact-checker: for each claim, say true, false or not enough data.
 
@@ -74,7 +77,7 @@ All timestamps look like `2026-08-01 09:30`. The data starts on **2026-08-01 at 
 
 ## Part 1 - Recon: look before you calculate
 
-<p align="center"><img src="assets/gifs/recon.gif?v=36468a4d" width="300" alt="Animation: gut vs data"></p>
+<p align="center"><img src="assets/gifs/recon.gif?v=a7282d0e" width="300" alt="Animation: gut vs data"></p>
 
 1. Open the three files. How many rows has each? (`wc -l`)
 2. Pick one deployment. What was its `commit_time` and `deploy_time`? How long did the change wait? Does it have an incident?
@@ -197,7 +200,7 @@ For each of the four metrics, write whether it improved and by how much. What do
 
 ## Part 5 - Prove it
 
-<p align="center"><img src="assets/gifs/verify.gif?v=b7be547a" width="300" alt="A terminal running the lab&#x27;s verify script and printing PASS lines, ending with ALL CHECKS PASSED"></p>
+<p align="center"><img src="assets/gifs/verify.gif?v=343336d0" width="300" alt="A terminal running the lab&#x27;s verify script and printing PASS lines, ending with ALL CHECKS PASSED"></p>
 
 ```bash
 python3 verify.py
